@@ -7,7 +7,8 @@ import * as z from 'zod';
 import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -39,6 +40,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isLoading, setIsLoading] = React.useState(true);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -47,6 +49,30 @@ export default function LoginPage() {
       password: '',
     },
   });
+
+  React.useEffect(() => {
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result) {
+          toast({
+            title: 'Success!',
+            description: 'You have successfully logged in with Google.',
+          });
+          router.push('/dashboard');
+        } else {
+          setIsLoading(false);
+        }
+      })
+      .catch((error) => {
+        console.error('Google Redirect error:', error);
+        toast({
+          title: 'Google Sign-in Failed',
+          description: error.message || 'An unexpected error occurred.',
+          variant: 'destructive',
+        });
+        setIsLoading(false);
+      });
+  }, [router, toast]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
@@ -73,23 +99,26 @@ export default function LoginPage() {
     setIsSubmitting(true);
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      toast({
-        title: 'Success!',
-        description: 'You have successfully logged in with Google.',
-      });
-      router.push('/dashboard');
+      await signInWithRedirect(auth, provider);
     } catch (error: any) {
       console.error('Google Sign-in error:', error);
       toast({
         title: 'Google Sign-in Failed',
-        description: error.message || 'An unexpected error occurred.',
+        description: error.message || 'Could not initiate Google Sign-in.',
         variant: 'destructive',
       });
-    } finally {
       setIsSubmitting(false);
     }
   }
+  
+  if (isLoading) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
 
   return (
     <div className="flex h-screen w-screen items-center justify-center bg-background p-4">
