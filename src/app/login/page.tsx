@@ -12,6 +12,7 @@ import {
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import * as React from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
