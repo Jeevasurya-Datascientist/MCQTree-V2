@@ -9,6 +9,7 @@ import {
   GoogleAuthProvider,
   signInWithRedirect,
   getRedirectResult,
+  getAdditionalUserInfo,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -51,13 +52,22 @@ export default function LoginPage() {
   });
 
   React.useEffect(() => {
+    setIsLoading(true);
     getRedirectResult(auth)
       .then((result) => {
         if (result) {
-          toast({
-            title: 'Success!',
-            description: 'You have successfully logged in with Google.',
-          });
+          const isNewUser = getAdditionalUserInfo(result)?.isNewUser;
+          if (isNewUser) {
+             toast({
+                title: 'Account Created!',
+                description: 'You have successfully signed up with Google.',
+             });
+          } else {
+            toast({
+              title: 'Success!',
+              description: 'You have successfully logged in with Google.',
+            });
+          }
           router.push('/dashboard');
         } else {
           setIsLoading(false);
