@@ -2,13 +2,6 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
  
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
- 
-  // If the user is at the root, redirect them to the login page.
-  if (pathname === '/') {
-    return NextResponse.redirect(new URL('/login', request.url))
-  }
- 
   return NextResponse.next()
 }
  

@@ -10,8 +10,6 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    // This will be replaced by server-side logic in a middleware
-    // for a better user experience, but for now, this will do.
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         router.replace('/dashboard');
