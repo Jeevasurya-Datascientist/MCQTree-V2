@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,13 +9,10 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithRedirect,
-  getRedirectResult,
-  getAdditionalUserInfo,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import * as React from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -41,7 +39,6 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isLoading, setIsLoading] = React.useState(true);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,39 +47,6 @@ export default function LoginPage() {
       password: '',
     },
   });
-
-  React.useEffect(() => {
-    setIsLoading(true);
-    getRedirectResult(auth)
-      .then((result) => {
-        if (result) {
-          const isNewUser = getAdditionalUserInfo(result)?.isNewUser;
-          if (isNewUser) {
-             toast({
-                title: 'Account Created!',
-                description: 'You have successfully signed up with Google.',
-             });
-          } else {
-            toast({
-              title: 'Success!',
-              description: 'You have successfully logged in with Google.',
-            });
-          }
-          router.push('/dashboard');
-        } else {
-          setIsLoading(false);
-        }
-      })
-      .catch((error) => {
-        console.error('Google Redirect error:', error);
-        toast({
-          title: 'Google Sign-in Failed',
-          description: error.message || 'An unexpected error occurred.',
-          variant: 'destructive',
-        });
-        setIsLoading(false);
-      });
-  }, [router, toast]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
@@ -120,15 +84,6 @@ export default function LoginPage() {
       setIsSubmitting(false);
     }
   }
-  
-  if (isLoading) {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    );
-  }
-
 
   return (
     <div className="flex h-screen w-screen items-center justify-center bg-background p-4">
@@ -168,7 +123,7 @@ export default function LoginPage() {
                     <div className="flex items-center justify-between">
                       <FormLabel>Password</FormLabel>
                       <Link
-                        href="#"
+                        href="/password-reset"
                         className="text-sm text-primary hover:underline"
                       >
                         Forgot password?

@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,7 +13,6 @@ import {
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import * as React from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -79,8 +79,8 @@ export default function SignupPage() {
     setIsSubmitting(true);
     const provider = new GoogleAuthProvider();
     try {
+      // This just initiates the redirect, the result is handled on the home page.
       await signInWithRedirect(auth, provider);
-      // The redirect will be handled on the login page
     } catch (error: any) {
       console.error('Google Sign-up error:', error);
       toast({

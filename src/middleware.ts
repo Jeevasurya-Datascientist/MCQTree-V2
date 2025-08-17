@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
  
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl
+  if (pathname === '/') {
+    return NextResponse.rewrite(new URL('/loading', request.url))
+  }
   return NextResponse.next()
 }
  
@@ -13,7 +17,9 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
+     * - login
+     * - signup
      */
-    '/((?!api|_next/static|_next/image|favicon.ico).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico|login|signup|loading).*)',
   ],
 }
