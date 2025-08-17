@@ -4,6 +4,15 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+} from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import * as React from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -19,6 +28,7 @@ import { Logo } from '@/components/logo';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { PasswordInput } from '@/components/password-input';
+import { Loader2 } from 'lucide-react';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -28,6 +38,10 @@ const formSchema = z.object({
 });
 
 export default function SignupPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -36,9 +50,51 @@ export default function SignupPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // NOTE: Implement signup logic here
-    console.log(values);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      await createUserWithEmailAndPassword(
+        auth,
+        values.email,
+        values.password
+      );
+      toast({
+        title: 'Account Created!',
+        description: 'You have successfully signed up.',
+      });
+      router.push('/dashboard');
+    } catch (error: any) {
+      console.error('Signup error:', error);
+      toast({
+        title: 'Signup Failed',
+        description: error.message || 'An unexpected error occurred.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handleGoogleSignUp() {
+    setIsSubmitting(true);
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      toast({
+        title: 'Account Created!',
+        description: 'You have successfully signed up with Google.',
+      });
+      router.push('/dashboard');
+    } catch (error: any) {
+      console.error('Google Sign-up error:', error);
+      toast({
+        title: 'Google Sign-up Failed',
+        description: error.message || 'An unexpected error occurred.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -46,7 +102,9 @@ export default function SignupPage() {
       <div className="w-full max-w-md">
         <div className="mb-8 flex flex-col items-center">
           <Logo />
-          <h1 className="mt-4 font-headline text-3xl font-bold">Create an Account</h1>
+          <h1 className="mt-4 font-headline text-3xl font-bold">
+            Create an Account
+          </h1>
           <p className="text-muted-foreground">Start your journey with MCQTree</p>
         </div>
         <div className="rounded-lg border bg-card p-6 shadow-sm">
@@ -59,7 +117,11 @@ export default function SignupPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} />
+                      <Input
+                        placeholder="name@example.com"
+                        {...field}
+                        disabled={isSubmitting}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -72,13 +134,20 @@ export default function SignupPage() {
                   <FormItem>
                     <FormLabel>Password</FormLabel>
                     <FormControl>
-                      <PasswordInput placeholder="••••••••" {...field} />
+                      <PasswordInput
+                        placeholder="••••••••"
+                        {...field}
+                        disabled={isSubmitting}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
                 Create Account
               </Button>
             </form>
@@ -87,7 +156,15 @@ export default function SignupPage() {
           <Separator className="my-6" />
 
           <div className="space-y-4">
-            <Button variant="outline" className="w-full">
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={handleGoogleSignUp}
+              disabled={isSubmitting}
+            >
+              {isSubmitting && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
               <svg role="img" viewBox="0 0 24 24" className="mr-2 h-4 w-4">
                 <path
                   fill="currentColor"
