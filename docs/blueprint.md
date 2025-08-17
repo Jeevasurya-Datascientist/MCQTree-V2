@@ -1,0 +1,174 @@
+# **App Name**: MCQTree
+
+## Core Features:
+
+- Email/password login: Email/password login
+- Email/password registration: Email/password registration
+- Google Sign-In: Google Sign-In
+- Google Sign-Up: Google Sign-Up
+- Secure logout: Secure logout
+- Password reset via email: Password reset via email
+- Email verification: Email verification
+- Role-based access control: Role-based access control (Admin, Teacher, Student)
+- Session management with JWT: Session management with JWT
+- Multi-factor authentication: Multi-factor authentication (optional toggle)
+- Profile picture upload: Profile picture upload
+- Profile edit page: Profile edit page
+- Organization creation: Organization creation (schools, companies)
+- Organization join: Organization join via invite link
+- User activity logs: User activity logs
+- Personalized dashboard: Personalized dashboard for each role
+- Quick “Create Test” button: Quick “Create Test” button
+- MCQ generation shortcuts: MCQ generation shortcuts
+- Recent test performance overview: Recent test performance overview
+- Recent notifications list: Recent notifications list
+- Billing plan status widget: Billing plan status widget
+- Storage usage widget: Storage usage widget
+- Manual MCQ creation editor: Manual MCQ creation editor
+- Add question text: Add question text
+- Add multiple options: Add multiple options (4 default, more allowed)
+- Select correct answer(s): Select correct answer(s)
+- Add explanation: Add explanation
+- Tag with difficulty: Tag with difficulty (Easy, Medium, Hard)
+- Add topic tags: Add topic tags
+- Bulk MCQ creation from CSV: Bulk MCQ creation from CSV
+- Bulk MCQ editing: Bulk MCQ editing
+- AI MCQ generation from uploaded document: AI MCQ generation from uploaded document
+- AI MCQ generation from camera photo (OCR): AI MCQ generation from camera photo (OCR)
+- AI MCQ generation from pasted text: AI MCQ generation from pasted text
+- AI MCQ generation from Google Search augmentation: AI MCQ generation from Google Search augmentation (toggle ON/OFF)
+- Adjustable number of questions to generate: Adjustable number of questions to generate
+- Adjustable difficulty distribution: Adjustable difficulty distribution
+- Prevent duplicate questions: Prevent duplicate questions
+- Paraphrase detection: Paraphrase detection in generated MCQs
+- Review and approve AI-generated MCQs before publishing: Review and approve AI-generated MCQs before publishing
+- Centralized storage of all MCQs: Centralized storage of all MCQs
+- Filter by difficulty: Filter by difficulty
+- Filter by topic: Filter by topic
+- Filter by creation date: Filter by creation date
+- Filter by source: Filter by source (manual, camera, document, AI, web)
+- Search by keyword: Search by keyword
+- Sort by usage count: Sort by usage count
+- Question version history: Question version history
+- Tag management system: Tag management system
+- Export MCQs to CSV/PDF/JSON: Export MCQs to CSV/PDF/JSON
+- Select questions manually from bank: Select questions manually from bank
+- Auto-select questions by difficulty & topic: Auto-select questions by difficulty & topic
+- Randomize question order: Randomize question order
+- Randomize option order: Randomize option order
+- Set timer per test: Set timer per test
+- Set timer per question: Set timer per question
+- Enable/disable negative marking: Enable/disable negative marking
+- Limit number of attempts per user: Limit number of attempts per user
+- Custom pre-test registration fields: Custom pre-test registration fields (Name, Email, ID, Company Name, etc.)
+- Set test availability dates & times: Set test availability dates & times
+- Password-protect test: Password-protect test
+- Limit access by domain: Limit access by domain (e.g., only @school.edu emails)
+- Limit access by IP range: Limit access by IP range
+- Save test as draft: Save test as draft
+- Duplicate test template: Duplicate test template
+- Generate shareable short URL: Generate shareable short URL
+- Expire URL after certain date/time: Expire URL after certain date/time
+- Embed test in external websites: Embed test in external websites (iframe)
+- QR code for test link: QR code for test link
+- Track clicks on test link: Track clicks on test link
+- Mobile-friendly test-taking UI: Mobile-friendly test-taking UI
+- Progress bar: Progress bar
+- Flag question for review: Flag question for review
+- Save answers automatically: Save answers automatically
+- Auto-submit on time expiry: Auto-submit on time expiry
+- Display question count: Display question count
+- Accessibility-compliant navigation: Accessibility-compliant navigation
+- Show/hide timer for participants: Show/hide timer for participants
+- Instant feedback mode: Instant feedback mode (optional)
+- End-of-test summary page: End-of-test summary page
+- Auto-grade MCQs: Auto-grade MCQs
+- Calculate total score: Calculate total score
+- Calculate percentage score: Calculate percentage score
+- Calculate time taken: Calculate time taken
+- Show participant’s correct/wrong answers: Show participant’s correct/wrong answers (optional)
+- Store results in database: Store results in database
+- Real-time push of results to linked Google Sheets: Real-time push of results to linked Google Sheets
+- Send completion email to participant: Send completion email to participant
+- Send result summary to participant: Send result summary to participant
+- Creator receives notification: Creator receives notification when participant submits
+- Notifications page for creators: Notifications page for creators
+- “New participant started test” alerts: “New participant started test” alerts
+- “Participant submitted test” alerts: “Participant submitted test” alerts
+- Email notifications: Email notifications
+- Push notifications: Push notifications (browser)
+- Toggle notification preferences in settings: Toggle notification preferences in settings
+- Per-test score distribution graph: Per-test score distribution graph
+- Average score calculation: Average score calculation
+- Item difficulty analysis: Item difficulty analysis
+- Distractor analysis for MCQs: Distractor analysis for MCQs
+- Time analysis per question: Time analysis per question
+- Participant leaderboard: Participant leaderboard
+- Download analytics as PDF/CSV: Download analytics as PDF/CSV
+- Filter analytics by date range: Filter analytics by date range
+- Connect Google account: Connect Google account in settings
+- Map test result fields to sheet columns: Map test result fields to sheet columns
+- Auto-create new sheet per test: Auto-create new sheet per test
+- Append results as rows in existing sheet: Append results as rows in existing sheet
+- Sync historical results to Google Sheets: Sync historical results to Google Sheets
+- Plans: Plans: Free, Teacher, Pro
+- Free Plan: Free Plan: limited MCQs/month
+- Teacher Plan: Teacher Plan: ₹299/month or local equivalent
+- Pro Plan: Pro Plan: ₹499/month
+- Real Stripe payment integration: Real Stripe payment integration
+- Plan upgrade/downgrade: Plan upgrade/downgrade from settings
+- Billing history page: Billing history page
+- Automatic renewal toggle: Automatic renewal toggle
+- Coupon code field: Coupon code field at checkout
+- Admin-only coupon creation page: Admin-only coupon creation page
+- Apply coupon: Apply coupon “Jeevasurya Corp.” → unlock Teacher Plan free
+- View all users: View all users
+- Edit user roles: Edit user roles
+- Suspend/reactivate users: Suspend/reactivate users
+- View all tests: View all tests in system
+- View all coupon codes: View all coupon codes
+- Create/edit/delete coupons: Create/edit/delete coupons
+- View billing reports: View billing reports
+- System usage metrics: System usage metrics
+- HTTPS only: HTTPS only
+- Password hashing: Password hashing (bcrypt/argon2)
+- Role-based API route protection: Role-based API route protection
+- CSRF protection: CSRF protection
+- Rate-limiting API calls: Rate-limiting API calls
+- File upload validation: File upload validation & sanitization
+- Audit logs for sensitive actions: Audit logs for sensitive actions
+- 3D animated navigation bar: 3D animated navigation bar
+- Dark/light mode toggle: Dark/light mode toggle
+- Mobile responsive layout: Mobile responsive layout
+- Smooth page transitions: Smooth page transitions
+- Animated progress indicators: Animated progress indicators
+- Modern academic color palette: Modern academic color palette (greens, blues, neutrals)
+- Icon-based quick actions: Icon-based quick actions
+- Collapsible side menu: Collapsible side menu
+- Floating action button: Floating action button for new test creation
+- Dashboard widgets with charts: Dashboard widgets with charts
+- Certificate generation: Certificate generation for completion
+- Export test as PDF: Export test as PDF
+- Import questions from external quiz formats: Import questions from external quiz formats (e.g., Moodle XML)
+- Test preview mode: Test preview mode for creator
+- Offline test-taking mode: Offline test-taking mode (PWA)
+- Auto-save drafts: Auto-save drafts in MCQ editor
+- Restore deleted MCQs/tests from trash: Restore deleted MCQs/tests from trash
+- Multi-language support: Multi-language support
+- Custom domain mapping: Custom domain mapping for organizations
+- Help & support page: Help & support page with FAQs
+- Contact form: Contact form with email ticketing
+- System status page: System status page for uptime
+- Feedback form: Feedback form for participants
+- API access for developers: API access for developers
+- Webhook for test completion events: Webhook for test completion events
+
+## Style Guidelines:
+
+- A vibrant blue (#29ABE2) to evoke a sense of trust, intelligence, and innovation.
+- A light, desaturated blue (#E5F6FD) to provide a clean and calming backdrop.
+- A bright purple (#9C27B0) to highlight key interactive elements and call-to-action buttons.
+- 'Space Grotesk' (sans-serif) for headlines to provide a modern and techy feel. 'Inter' (sans-serif) for body text to ensure readability and a neutral appearance.
+- Use a set of modern and minimalist icons to represent different question types and actions. All icons must be stroke based.
+- Implement subtle transitions and animations (e.g., using Framer Motion) to provide a polished and engaging user experience. For example, a slide-in effect for new questions or a progress bar animation during test submission.
+- TypeScript, NextJS, Tailwind CSS

@@ -1,0 +1,113 @@
+'use client';
+
+import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Logo } from '@/components/logo';
+import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
+import { PasswordInput } from '@/components/password-input';
+
+const formSchema = z.object({
+  email: z.string().email({ message: 'Please enter a valid email.' }),
+  password: z
+    .string()
+    .min(8, { message: 'Password must be at least 8 characters long.' }),
+});
+
+export default function SignupPage() {
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    // NOTE: Implement signup logic here
+    console.log(values);
+  }
+
+  return (
+    <div className="flex min-h-screen w-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md">
+        <div className="mb-8 flex flex-col items-center">
+          <Logo />
+          <h1 className="mt-4 font-headline text-3xl font-bold">Create an Account</h1>
+          <p className="text-muted-foreground">Start your journey with MCQTree</p>
+        </div>
+        <div className="rounded-lg border bg-card p-6 shadow-sm">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder="name@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <PasswordInput placeholder="••••••••" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" className="w-full">
+                Create Account
+              </Button>
+            </form>
+          </Form>
+
+          <Separator className="my-6" />
+
+          <div className="space-y-4">
+            <Button variant="outline" className="w-full">
+              <svg role="img" viewBox="0 0 24 24" className="mr-2 h-4 w-4">
+                <path
+                  fill="currentColor"
+                  d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.3 1.9-4.32 1.9-3.42 0-6.22-2.8-6.22-6.22s2.8-6.22 6.22-6.22c1.93 0 3.22.78 4.1 1.6l2.58-2.58C18.42 1.32 15.79 0 12.48 0 5.88 0 .42 5.22.42 12s5.46 12 12.06 12c3.23 0 5.46-1.1 7.28-2.92 1.9-1.82 2.5-4.35 2.5-6.92 0-.6-.05-1.18-.15-1.72H12.48z"
+                ></path>
+              </svg>
+              Sign up with Google
+            </Button>
+          </div>
+        </div>
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          Already have an account?{' '}
+          <Link
+            href="/login"
+            className={cn(buttonVariants({ variant: 'link' }), 'p-0')}
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
